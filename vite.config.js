@@ -8,4 +8,9 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    port: 5174,
+    // While developing, /api goes to the backend, so the browser sees one address and CORS never comes up.
+    proxy: { '/api': { target: 'http://localhost:5001', changeOrigin: true } },
+  },
 })

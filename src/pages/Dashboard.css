@@ -1,0 +1,52 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+}
+
+.stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.stat__label {
+  color: var(--graphite);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.stat__value {
+  font: 800 1.6rem / 1.1 var(--font-display);
+}
+
+.stat__note {
+  color: var(--graphite);
+  font-size: 0.8125rem;
+}
+
+.chart {
+  width: 100%;
+  min-height: 260px;
+}
+
+.two {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 52rem) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.statuslist li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--track);
+}

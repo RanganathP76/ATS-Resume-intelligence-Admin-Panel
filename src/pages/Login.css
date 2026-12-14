@@ -1,0 +1,13 @@
+.login {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1rem;
+}
+
+.login__box {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 24rem);
+  padding: 1.75rem;
+}
