@@ -1,0 +1,95 @@
+.shell {
+  display: grid;
+  min-height: 100vh;
+}
+
+.shell__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.shell__nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.shell__brand {
+  margin: 0;
+  font: 800 1.05rem / 1.2 var(--font-display);
+}
+
+.shell__tag {
+  margin: 0 0 0.75rem;
+  color: var(--highlighter);
+  font-weight: 700;
+}
+
+.shell__link {
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.shell__link:hover {
+  background: #1b3263;
+}
+
+.shell__link.active {
+  background: var(--highlighter);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.shell__who {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.shell__who span {
+  color: #b9c4d8;
+}
+
+.shell__out {
+  color: #fff;
+  border-color: #fff;
+}
+
+.shell__main {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .shell {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .shell__nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .shell__nav nav {
+    flex-direction: column;
+  }
+  .shell__who {
+    margin-top: auto;
+  }
+  .shell__main {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
