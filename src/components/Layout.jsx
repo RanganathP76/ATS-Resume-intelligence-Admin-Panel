@@ -10,10 +10,12 @@ const links = [
   { to: '/cases', label: 'Career cases' },
   { to: '/customers', label: 'Customers' },
   { to: '/team', label: 'Team' },
+  { to: '/settings', label: 'Site settings', superOnly: true },
+  { to: '/system', label: 'System check', superOnly: true },
 ]
 
 export default function Layout() {
-  const { admin, isManager, signOut } = useAuth()
+  const { admin, isManager, isSuper, signOut } = useAuth()
   return (
     <div className="shell">
       <aside className="shell__nav">
@@ -21,7 +23,7 @@ export default function Layout() {
         <p className="shell__tag">Admin</p>
         <nav aria-label="Main">
           {links
-            .filter((link) => !link.manager || isManager)
+            .filter((link) => (!link.manager || isManager) && (!link.superOnly || isSuper))
             .map((link) => (
               <NavLink key={link.to} to={link.to} end={link.end} className="shell__link">
                 {link.label}

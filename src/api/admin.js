@@ -44,3 +44,8 @@ export const downloadResume = async (id) => {
   link.remove()
   URL.revokeObjectURL(url)
 }
+
+// ---- site settings and system check (super admin only) ----
+export const getSettings = () => get('/api/admin/settings')
+export const saveSettings = async (changes) => (await api.put('/api/admin/settings', changes)).data.data
+export const getSystemStatus = () => get('/api/admin/system-status')
