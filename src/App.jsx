@@ -1,7 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthContext.jsx'
 import Layout from './components/Layout.jsx'
-import CasesSoon from './pages/CasesSoon.jsx'
+import CaseDetail from './pages/CaseDetail.jsx'
+import Cases from './pages/Cases.jsx'
 import Checkouts from './pages/Checkouts.jsx'
 import Customers from './pages/Customers.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -41,7 +42,8 @@ export default function App() {
             <Route path="orders/:reference" element={<OrderDetail />} />
             <Route path="payments" element={<ManagersOnly><Payments /></ManagersOnly>} />
             <Route path="checkouts" element={<Checkouts />} />
-            <Route path="cases/*" element={<CasesSoon />} />
+            <Route path="cases" element={<Cases />} />
+            <Route path="cases/:id" element={<CaseDetail />} />
             <Route path="customers" element={<Customers />} />
             <Route path="team" element={<Team />} />
             <Route path="*" element={<NotFound />} />
