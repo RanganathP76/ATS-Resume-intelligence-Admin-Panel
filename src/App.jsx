@@ -11,6 +11,8 @@ import NotFound from './pages/NotFound.jsx'
 import OrderDetail from './pages/OrderDetail.jsx'
 import Orders from './pages/Orders.jsx'
 import Payments from './pages/Payments.jsx'
+import SiteSettings from './pages/SiteSettings.jsx'
+import SystemCheck from './pages/SystemCheck.jsx'
 import Team from './pages/Team.jsx'
 
 function RequireAuth({ children }) {
@@ -19,6 +21,11 @@ function RequireAuth({ children }) {
 }
 
 // The server also refuses these. Hiding them here just avoids a dead end for support staff.
+function SuperOnly({ children }) {
+  const { isSuper } = useAuth()
+  return isSuper ? children : <Navigate to="/orders" replace />
+}
+
 function ManagersOnly({ children }) {
   const { isManager } = useAuth()
   return isManager ? children : <Navigate to="/orders" replace />
@@ -46,6 +53,8 @@ export default function App() {
             <Route path="cases/:id" element={<CaseDetail />} />
             <Route path="customers" element={<Customers />} />
             <Route path="team" element={<Team />} />
+            <Route path="settings" element={<SuperOnly><SiteSettings /></SuperOnly>} />
+            <Route path="system" element={<SuperOnly><SystemCheck /></SuperOnly>} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
