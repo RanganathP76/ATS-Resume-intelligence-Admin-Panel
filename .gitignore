@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local environment files hold your own settings. Never commit them. The .env.example file is the template.
+.env
+.env.*
+!.env.example
